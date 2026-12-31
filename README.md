@@ -1,84 +1,51 @@
-# Cascade
-> The personal life intelligence engine.
+# Cascade (API)
 
-## What is Cascade?
-Cascade is an autonomous engine that transforms scattered personal metrics into a unified, actionable Life Score. By ingesting health, calendar, finance, and device data, it eliminates guesswork—detecting exact bottlenecks in your routine and delivering human-readable interventions to optimize your daily performance.
+**Turns a day of sleep, meetings, spending and screen time into four scores and one piece of advice.**
 
-## Key Features
-- **Unified Life Scoring** — Computes daily metrics across Physical, Mental, Productivity, and Financial domains.
-- **Heuristic Bottleneck Detection** — Pinpoints exact friction points limiting your output.
-- **Actionable Interventions** — Delivers targeted, human-centric recommendations to course-correct immediately.
-- **Nightly CRON Processing** — Asynchronous jobs aggregate and score data while you sleep.
-- **Robust Security Model** — End-to-end JWT authentication ensures complete data privacy.
-- **Production-Ready Core** — Fully tested with Jest and deployed on edge infrastructure.
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square) ![Express](https://img.shields.io/badge/Express-000000?style=flat-square) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square) ![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square)
 
-## Tech Stack
-| Layer | Technology |
-| :--- | :--- |
-| **Core** | Node.js, Express |
-| **Data Layer** | PostgreSQL, Prisma ORM |
-| **Auth & Security** | JWT |
-| **Ops & Testing** | node-cron, Jest |
-| **Infrastructure** | Railway, Supabase |
+## How it works
 
-## How It Works
-1. **Ingest** → Securely pulls health, calendar, financial, and device data.
-2. **Normalize** → Standardizes fragmented JSON payloads into a cohesive data model.
-3. **Score** → Evaluates metrics through weighted domain algorithms.
-4. **Recommend** → Synthesizes bottlenecks into actionable human feedback.
-
-## API Highlights
-**`POST /scores/compute`** — Generates daily analytics and actionable insights.
-```json
-{
-  "date": "2026-04-18",
-  "lifeScore": 82.4,
-  "domains": {
-    "physical": 88,
-    "mental": 76,
-    "productivity": 65,
-    "financial": 92
-  },
-  "bottlenecks": [
-    {
-      "rule": "Context Thrashing",
-      "severity": "High",
-      "impact": "Productivity"
-    }
-  ],
-  "recommendations": [
-    "Schedule a 90-minute focus block to recover from high context switching."
-  ]
-}
+```mermaid
+flowchart LR
+    H[Health] --> S[Score engine]
+    C[Calendar] --> S
+    F[Spending] --> S
+    D[Screen time] --> S
+    M[Mood check-in] --> S
+    S --> X[Physical, mental,<br/>productivity, financial]
+    S --> B[Find the biggest<br/>bottleneck]
+    B --> R([Advice])
 ```
 
-## Scoring Engine
-| Domain | Model |
-| :--- | :--- |
-| **Physical** | `(Sleep * 0.4) + (Activity * 0.4) + (Recovery * 0.2)` |
-| **Mental** | `(Focus * 0.5) + (Breaks * 0.3) - (Stress * 0.2)` |
-| **Productivity** | `(Deep Work * 0.6) + (Task Velocity * 0.4)` |
-| **Financial** | `(Burn Rate * -0.5) + (Budget Adherence * 0.5)` |
+## What counts as a bottleneck
 
-## Bottleneck Detection
-| Rule | Trigger | Severity |
-| :--- | :--- | :--- |
-| **Sleep Deprivation** | `< 6 hours total sleep` | Critical |
-| **Context Thrashing** | `> 10 app switches/hr` | High |
-| **Sedentary Streak** | `> 4 hours unmoving` | High |
-| **Recovery Deficit** | `HRV < 20% of baseline` | Critical |
-| **Meeting Overload** | `> 5 hours mapped` | Medium |
-| **Budget Bleed** | `> 120% daily average` | Medium |
+| Signal | Triggered when |
+|---|---|
+| 😴 Sleep deficit | Under 6 hours of sleep |
+| 📅 Meeting overload | More than 5 meetings and under 60 free minutes |
+| 💸 Budget breach | Over 90% of the budget used |
+| 📱 Screen overuse | More than 6 hours of screen time |
+| 🧍 Isolation and stress | Stress above 7 and under 30 social minutes |
+| 🫀 Recovery deficit | Heart rate variability under 40 |
 
-## Getting Started
+## Main endpoints
+
+| | |
+|---|---|
+| `POST /api/v1/auth/register` | Create an account |
+| `POST /api/v1/snapshot` | Save today's check-in |
+| `POST /api/v1/scores/compute` | Get scores, bottleneck and advice |
+
+## Run it
+
 ```bash
-git clone <repo-url>
-cd cascade
 npm install
-# Configure .env
+# create .env with DATABASE_URL and JWT_SECRET
 npx prisma migrate dev
-node index.js
+npm run dev
 ```
 
----
-*Built at **[Hackathon Name]**.*
+> Hackathon prototype. Health, calendar, spending and device data are **sample values** for now, not real integrations.
+
+🖥️ Web app: [cascade-ai-frontend](https://github.com/btanmay1/cascade-ai-frontend)
