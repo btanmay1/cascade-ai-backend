@@ -6,17 +6,7 @@
 
 ## How it works
 
-```mermaid
-flowchart LR
-    H[Health] --> S[Score engine]
-    C[Calendar] --> S
-    F[Spending] --> S
-    D[Screen time] --> S
-    M[Mood check-in] --> S
-    S --> X[Physical, mental,<br/>productivity, financial]
-    S --> B[Find the biggest<br/>bottleneck]
-    B --> R([Advice])
-```
+<p align="center"><img src="docs/diagrams/how-it-works.png" alt="How it works: Health, Score engine, Calendar, Spending, Screen time, Mood check-in, Physical, mental, productivity, financial, Find the biggest bottleneck, Advice" width="784"></p>
 
 ## What counts as a bottleneck
 
